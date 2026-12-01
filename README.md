@@ -14,21 +14,24 @@ The provided test folder has no labels, so we pool the labelled train and valida
 
 ## Results so far
 
-Inputs are 32 × 32 RGB images, flattened to 3,072 values. Macro-F1 is the main metric because the classes are imbalanced.
+Macro-F1 is the main metric because the classes are imbalanced. Two kinds of input were tried:
 
-| Model | Validation macro-F1 | Validation accuracy |
+- **Raw pixels:** 32 × 32 RGB images, flattened to 3,072 values.
+- **Colour + shape:** HSV colour histograms and HOG (edge directions), 708 values.
+
+| Model | Raw pixels: macro-F1 (accuracy) | Colour + shape: macro-F1 (accuracy) |
 |---|---|---|
-| Majority-class baseline | 0.0006 | 3.2% |
-| Logistic regression, C=0.001 | 0.221 | 26.7% |
-| MLP, 1 hidden layer | 0.242 | 27.3% |
-| MLP, 2 hidden layers | 0.261 | 28.7% |
-| MLP, 3 hidden layers | 0.263 | 29.0% |
-| MLP, 4 hidden layers | 0.248 | 27.9% |
-| **RBF SVM, C=10** | **0.306** | **34.5%** |
+| Majority-class baseline | 0.0006 (3.2%) | – |
+| Logistic regression | 0.221 (26.7%) | 0.606 (62.9%) |
+| RBF SVM, C=10 | 0.306 (34.5%) | **0.616** (63.3%) |
+| MLP, 1 hidden layer | 0.242 (27.3%) | **0.616 (64.1%)** |
+| MLP, 2 hidden layers | 0.261 (28.7%) | 0.592 (62.0%) |
+| MLP, 3 hidden layers | 0.263 (29.0%) | 0.559 (59.2%) |
+| MLP, 4 hidden layers | 0.248 (27.9%) | 0.537 (57.2%) |
 
-MLP rows are means of three seeds. Settings were chosen on the validation set, so these scores are slightly optimistic.
+MLP rows are means of three seeds. Logistic regression uses its best `C` for each input. Settings were chosen on the validation set, so these scores are slightly optimistic.
 
-A second hidden layer helps a little, and more layers give no clear gain. The networks overfit and do not beat the SVM. One likely reason is that flattened pixels discard spatial structure.
+Better inputs help far more than more layers: macro-F1 doubles. On the better inputs, extra layers make the network worse.
 
 ## Run it
 
@@ -37,7 +40,7 @@ The notebook was run with Python 3.12.4 and the package versions below.
 1. Install the packages:
 
    ```
-   pip install numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.8 pillow==11.2.1 scikit-learn==1.8.0 notebook==7.6.5
+   pip install numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.8 pillow==11.2.1 scikit-learn==1.8.0 scikit-image==0.26.0 notebook==7.6.5
    ```
 
 2. Download the dataset from Kaggle and extract it so that the folders look like this:
