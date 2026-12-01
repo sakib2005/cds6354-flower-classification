@@ -4,7 +4,7 @@ CDS6354 group assignment. We classify photos from the Oxford 102 Flower Dataset 
 
 The report and code are both in [CDS6354_Flower_Classification.ipynb](CDS6354_Flower_Classification.ipynb). The assignment brief is in [Description of Assignment.md](Description%20of%20Assignment.md).
 
-**Status:** in progress. Experiments and the final test are done. The discussion, conclusion and poster are not.
+**Status:** in progress. The notebook report is written. The poster is not.
 
 ## Data
 
@@ -67,4 +67,6 @@ The notebook was run with Python 3.12.4 and the package versions below.
 
 ## Reference
 
-Nilsback, M-E. and Zisserman, A. (2008). Automated Flower Classification over a Large Number of Classes. *Proceedings of the Indian Conference on Computer Vision, Graphics and Image Processing*.
+Nilsback, M-E. and Zisserman, A. (2008). Automated flower classification over a large number of classes. *Sixth Indian Conference on Computer Vision, Graphics & Image Processing (ICVGIP)*, pp. 722–729. https://doi.org/10.1109/ICVGIP.2008.47
+
+Full references are in Section 10 of the notebook.
