@@ -4,7 +4,7 @@ CDS6354 group assignment. We classify photos from the Oxford 102 Flower Dataset 
 
 The report and code are both in [CDS6354_Flower_Classification.ipynb](CDS6354_Flower_Classification.ipynb). The assignment brief is in [Description of Assignment.md](Description%20of%20Assignment.md).
 
-**Status:** in progress. The results below are validation scores. The test set has not been used yet.
+**Status:** in progress. Experiments and the final test are done. The discussion, conclusion and poster are not.
 
 ## Data
 
@@ -12,7 +12,11 @@ We use the [Kaggle version](https://www.kaggle.com/datasets/nunenuh/pytorch-chal
 
 The provided test folder has no labels, so we pool the labelled train and validation images, remove 4 duplicates, and split the remaining 7,366 images 70/15/15, stratified by species.
 
-## Results so far
+## Final test
+
+The chosen model is the MLP with one hidden layer on colour + shape features. On the held-out test set (1,105 photos, used once) it scores **0.625 macro-F1 and 64.2% accuracy**, the mean of three seeds. Validation gave 0.616 and 64.1%.
+
+## Validation results
 
 Macro-F1 is the main metric because the classes are imbalanced. Two kinds of input were tried:
 
