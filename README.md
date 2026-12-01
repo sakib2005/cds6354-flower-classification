@@ -4,7 +4,7 @@ CDS6354 group assignment. We classify photos from the Oxford 102 Flower Dataset 
 
 The report and code are both in [CDS6354_Flower_Classification.ipynb](CDS6354_Flower_Classification.ipynb). The assignment brief is in [Description of Assignment.md](Description%20of%20Assignment.md).
 
-**Status:** in progress. The notebook report is written. The poster is not.
+**Status:** in progress. The notebook report and the [poster](Poster.pdf) are written. Group details on the poster are still placeholders.
 
 ## Data
 
